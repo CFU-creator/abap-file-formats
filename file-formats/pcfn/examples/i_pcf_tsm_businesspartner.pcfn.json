@@ -2,8 +2,8 @@
  "formatVersion":"1",
  "header":
  {
-  "description":"Example Business Partner Application",
-  "masterLanguage":"EN",
+  "description":"",
+  "originalLanguage":"EN",
   "abapLanguageVersion":"standard"
  },
  "persistence":
