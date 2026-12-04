@@ -80,10 +80,12 @@ INTERFACE zif_aff_pcfn_v1
     BEGIN OF ty_gs_srvc_consmptn_model,
       "! <p class="shorttext">Service Consumption Model Name</p>
       "! Service Consumption Model Name
+      "! $required
       model_name      TYPE zif_aff_types_v1=>ty_object_name_30,
 
       "! <p class="shorttext">EDM Entity Set Name</p>
       "! Service Consumption Model EDM Entity Set Name
+      "! $required
       entity_set_name TYPE zif_aff_types_v1=>ty_object_name_40,
     END OF ty_gs_srvc_consmptn_model.
   TYPES ty_gt_srvc_consmptn_models TYPE STANDARD TABLE OF ty_gs_srvc_consmptn_model
@@ -99,26 +101,7 @@ INTERFACE zif_aff_pcfn_v1
       "! <p class="shorttext">Header</p>
       "! Header
       "! $required
-      BEGIN OF header,
-        "! <p class="shorttext">Description</p>
-        "! Text description for an application log object (length 60)
-        "! $required
-        description           TYPE zif_aff_types_v1=>ty_description_60,
-
-        "! <p class="shorttext">Master Language</p>
-        "! Master language of the development object\nAll translatable text shall be maintained in this language
-        "! $required
-        "! $maxLength 2
-        "! $minLength 2
-        master_language       TYPE c LENGTH 2,
-
-        "! <p class="shorttext">ABAP Language Version</p>
-        "! ABAP language version
-        "! $required
-        "! $values {@link zif_aff_types_v1.data:co_abap_language_version_cloud}
-        "! $default {@link zif_aff_types_v1.data:co_abap_language_version_cloud.standard}
-        abap_language_version TYPE zif_aff_types_v1=>ty_abap_language_version_cloud,
-      END OF header,
+      header                     TYPE zif_aff_types_v1=>ty_header_60_cloud,
 
       "! <p class="shorttext">Persistence Data</p>
       "! Defines persistence of predefined fields
